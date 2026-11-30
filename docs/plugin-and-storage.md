@@ -12,7 +12,7 @@ Use this reference to wire **Generate**, **Check result**, and **Save** in a Bub
 | fal | Run the requested endpoint, track the queue request and return the model output. fal bills the account associated with the key. |
 | Your Bubble app | Decide who may submit, which models and limits they can use, who owns a job and which outputs to retain. Database fields record the job and file URLs. |
 
-Bubble published **Generative Media with fal AI v1.0.0** with the authored **0.3.0 BYOK contract** and `@fal-ai/client@1.10.1`. The marketplace version is the number to use for installation. [Bubble listing](https://bubble.io/plugin/generative-media-with-fal-ai-1789043147994x526977149156458500) · [fal key authentication](https://fal.ai/docs/documentation/model-apis/authentication/key-based)
+Bubble originally published **Generative Media with fal AI v1.0.0** with the authored **0.3.0 BYOK contract** and `@fal-ai/client@1.10.1`. Marketplace version **1.1.0** adds the browser-side Generation Loader. Use the marketplace version when selecting an installation. [Bubble listing](https://bubble.io/plugin/generative-media-with-fal-ai-1789043147994x526977149156458500) · [fal key authentication](https://fal.ai/docs/documentation/model-apis/authentication/key-based)
 
 ## From button click to saved job
 
@@ -42,6 +42,20 @@ For a product-photo app, a **Run AI model** action targeting `fal-ai/flux/schnel
 ```
 
 A Bubble Picture Uploader or File Uploader returns a file URL. Model Settings can use an existing uploader through `media_url` and a matching JSON pointer such as `/image_url` or `/reference_images/0`. Its own media control uses Bubble's native upload facility when uploads are enabled. A Bubble URL starting with `//` is normalized to HTTPS by the media control. fal must be able to fetch the file when the job runs. Configure an authorized transfer separately for private inputs.
+
+## Show progress with Generation Loader
+
+Place **Generation Loader** beside the media preview and bind it to the job displayed there. It runs in the browser and reads three inputs.
+
+| Element input | What to bind |
+| --- | --- |
+| **Job status** (text) | The saved job's phase, such as `in_queue`, `in_progress`, `result_pending`, `succeeded` or `failed`. Blank or `idle` hides the loader content. |
+| **Submitted at** (date) | The original submission time on that job. Reuse this date whenever the page reopens. |
+| **Estimated seconds** (number, optional) | A typical submission-to-result time from runs using the same model and settings, including queue time. For a 5-second clip, use the observed generation time in this field. Leave it empty until you have a useful estimate. |
+
+While queued or generating, the loader shows elapsed time and an approximate countdown where available. If the estimate runs out, it says **Taking longer than estimated** and continues to use the saved status. Manual **Check progress** or the existing Model Settings watcher reads the provider and updates the job. Updating the countdown itself makes zero network requests.
+
+When the queue says `completed`, the loader shows **Retrieving result**. Once the refresh returns `result_ready=yes` with the expected media, show the image, player or audio control and set the job to `succeeded`. If your workflow copies the file to Bubble, you can bind `saving` during transfer and `saved` when the Bubble file is confirmed. [Preview loading in the video studio](https://fal-plugin-test.bubbleapps.io/version-test/video_studio)
 
 ## Interpret the queue response
 

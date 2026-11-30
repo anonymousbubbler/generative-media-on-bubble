@@ -10,7 +10,9 @@ Use an AI assistant and Bubble MCP to add image, video or audio generation to an
 
 Download the repository from **Code → Download ZIP** or clone it. Give your assistant the folder, or attach the relevant Markdown guides and ask it to read the root skill. Connect Bubble MCP to an account with editor access. Connect fal separately in ChatGPT if you want to prototype there. The running Bubble app uses its own server-side key. [Skill](SKILL.md) · [Bubble setup and first integration](docs/bubble-integration.md) · [fal key setup](docs/fal-setup.md)
 
-**Install the free web plugin.** The Wise Bubbler published **Generative Media with fal AI v1.0.0** under MIT on November 18, 2026. Sign in to Bubble, install the plugin in your app, then enter your own fal key in its private settings. An agent using Bubble MCP can install it by ID `1789043147994x526977149156458500`. fal bills your account for generation. [Install on Bubble](https://bubble.io/plugin/generative-media-with-fal-ai-1789043147994x526977149156458500) · [Set up the key](docs/fal-setup.md)
+**Install the free web plugin.** Install **Generative Media with fal AI** in your Bubble app and enter your own fal key in its private settings. The Wise Bubbler released the plugin under MIT on November 18, 2026. An agent using Bubble MCP can install it by ID `1789043147994x526977149156458500`. fal bills your account for generation. [Install on Bubble](https://bubble.io/plugin/generative-media-with-fal-ai-1789043147994x526977149156458500) · [Set up the key](docs/fal-setup.md)
+
+**Show progress while a job runs.** Version 1.1.0 adds a **Generation Loader** element that shows queue status, elapsed time and an optional estimate based on your own model timings. You can preview the loading states in the video studio without starting a generation. [Try the video studio](https://fal-plugin-test.bubbleapps.io/version-test/video_studio) · [Wire the loader](docs/plugin-and-storage.md#show-progress-with-generation-loader)
 
 ## What should the agent read?
 

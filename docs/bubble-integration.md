@@ -2,7 +2,7 @@
 
 This walkthrough adds a **Create cover image** button to a signed-in user's project. The user types a book description, generates one square cover, and can reopen the same result tomorrow. To see what a finished media page looks like first, play the saved 15-second film and expand its exact recipe. Playback uses no fal credits. [Open the Bubble demo](https://fal-plugin-test.bubbleapps.io/version-test/video_studio)
 
-**Web plugin.** Install **Generative Media with fal AI** in the app you want to edit. Bubble published version **1.0.0** under MIT. Use the app owner’s fal API key for generation. [Get the plugin](https://bubble.io/plugin/generative-media-with-fal-ai-1789043147994x526977149156458500)
+**Web plugin.** Install **Generative Media with fal AI** in the app you want to edit. Use the app owner’s fal API key for generation. Version **1.1.0** adds a Generation Loader you can place beside the cover preview. [Get the plugin](https://bubble.io/plugin/generative-media-with-fal-ai-1789043147994x526977149156458500)
 
 ## Get your bearings
 
@@ -32,7 +32,7 @@ In Bubble's **Plugins** tab, enter your own fal key in the BYOK plugin's **priva
 ## Build the book-cover workflow
 
 1. **Keep one record per generation.** Reuse the app's existing job type if it has the right fields. Otherwise create an `AI Job` Thing with `owner` (User), `project` (the existing project type), `prompt`, `endpoint`, `request ID`, `status`, `provider URL`, `error` (text), and `saved file` (file). In **Data → Privacy**, grant the job owner access to their own fields and jobs. For a team app, use the project's existing membership policy. Apply the same ownership check in every workflow that submits, refreshes or saves a job. [Bubble privacy rules](https://manual.bubble.io/help-guides/data/the-database/protecting-data-with-privacy-rules)
-2. **Use native controls.** Add a multiline book-description input, **Create cover**, **Check progress**, an Image element and a short status text to the project page. Use one selected-job state if needed. Bind button availability, status text and the image to the job. On page load, find the most recent job for this project and authorized user. For a sample-only page, bind an approved saved image and omit spending actions entirely.
+2. **Use native controls.** Add a multiline book-description input, **Create cover**, **Check progress**, an Image element and a **Generation Loader** to the project page. Bind button availability, the loader and the image to the same selected job. Save its original submission date so the loader shows the right elapsed time after reload. On page load, find the most recent job for this project and authorized user. For a sample-only page, bind an approved saved image and omit spending actions entirely. [Loader field bindings](plugin-and-storage.md#show-progress-with-generation-loader)
 3. **Submit once.** Create the owned job and bind the page to it before making the paid call. The trusted workflow checks sign-in, project access, an allowed endpoint, input length and an available spending allowance if your app offers one. Fix the endpoint and count server-side. Call **Run AI model** with endpoint `fal-ai/flux/schnell` and the JSON below, substituting the validated input with JSON-safe encoding. Save returned `endpoint_id`, `request_id` and `status` on that job. Disable duplicate clicks while submitting. For a shared paid app, enforce duplicate-request protection on the server as well. [Model input and output schema](https://fal.ai/models/fal-ai/flux/schnell/api)
 
    ```json

@@ -1,10 +1,10 @@
 {
-  "contract_subset_version": "1.0.0",
-  "prepared_on": "2026-11-17",
+  "contract_subset_version": "1.1.0",
+  "prepared_on": "2026-11-30",
   "plugin_id": "1789043147994x526977149156458500",
   "plugin_contract_version": "0.3.0",
   "sdk": "@fal-ai/client@1.10.1",
-  "marketplace_version": "1.0.0",
+  "marketplace_version": "1.1.0",
   "marketplace_url": "https://bubble.io/plugin/generative-media-with-fal-ai-1789043147994x526977149156458500",
   "public_name": "Generative Media with fal AI",
   "availability": "Free public Bubble web plugin, MIT, published 2026-11-18.",
@@ -998,6 +998,42 @@
           }
         }
       }
+    },
+    {
+      "id": "GPF",
+      "name": "Generation Loader",
+      "fields": {
+        "GPG": {
+          "name": "status",
+          "caption": "Job status",
+          "editor": "DynamicValue",
+          "value": "text",
+          "optional": true,
+          "rank": 0,
+          "doc": "Bind the saved job status. Use result_pending when fal reports completed but the result has not been retrieved. Use succeeded only when the result is ready. Blank or idle hides the loader content."
+        },
+        "GPH": {
+          "name": "submitted_at",
+          "caption": "Submitted at",
+          "editor": "DynamicValue",
+          "value": "date",
+          "optional": true,
+          "rank": 1,
+          "doc": "Use the original saved submission date for this job. This keeps elapsed time consistent after refresh or navigation."
+        },
+        "GPI": {
+          "name": "estimated_seconds",
+          "caption": "Estimated seconds",
+          "editor": "DynamicValue",
+          "value": "number",
+          "optional": true,
+          "rank": 2,
+          "doc": "Typical seconds from submission to result for the selected model and settings, including queue time. Leave empty if unknown. This estimate never marks the job complete."
+        }
+      },
+      "states": {},
+      "events": {},
+      "actions": {}
     }
   ],
   "binding_note": "Contract IDs identify this plugin build. Discover MCP action names, property schema and installed runtime bindings in the target app. This file is not an MCP write payload."

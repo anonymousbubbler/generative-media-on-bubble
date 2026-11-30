@@ -25,6 +25,20 @@ Apply default-deny privacy and a specific owner/tenant rule appropriate to the a
 
 Persist pending work so reload/resume uses the same job. Do not blindly replay a submission after an ambiguous response. The generic BYOK action does not promise exactly-once billing or atomic cross-tab locking; add a verified serialization mechanism if the requested app requires it.
 
+## Show job status and estimated time
+
+Check which elements the target app's installed plugin version exposes. If **Generation Loader** is available, place it beside the result and bind these three inputs. For an installation with only **Model Settings**, use a Bubble group with the same status text and a static typical wait until the loader is available.
+
+| Loader field | What to bind |
+| --- | --- |
+| Job status | The authorized job's status. Use `in_queue` or `in_progress` while fal works, `result_pending` while retrieving the output, and `succeeded` once `result_ready` is yes and the expected media exists. |
+| Submitted at | The original submission date saved on that job. Reopening the page should resume elapsed time from that date. |
+| Estimated seconds | A typical time **from submission to a usable result** for that endpoint and settings. Use a measured median from comparable runs, including queue time. Leave blank when you lack timing data. A 15-second output video may take much longer than 15 seconds to render. |
+
+For example, with a 90-second typical wait and 20 seconds elapsed, the loader shows **Generating · 20s elapsed · About 1m 10s left**. An overdue job shows **Taking longer than estimated**. The countdown runs locally and only the status workflow can mark a job ready. If the provider result is ready before the Bubble copy finishes, show the playable preview and label the file transfer separately.
+
+To display results automatically, bind Model Settings' **Job to refresh automatically** to the saved Bubble job ID and enable active refresh only for that owned pending job. On **Refresh requested**, capture its request token, run the shared refresh workflow for the same job, then acknowledge that captured token and clear busy. Checks are spaced 4, 8, 12, 20, then 30 seconds after each acknowledgment and are bounded to five minutes or 20 checks. On pause or timeout, offer **Check status**. The visual loader works with either automatic checks or a manual button.
+
 ## Storage
 
 Saving a fal URL in a text/file field does not copy its bytes into Bubble storage. Provider links may expire. For a suitable public file, use Bubble's supported copy/upload route, then save the resulting Bubble file on the owned record. Recheck current size limits before implementation; the native `saved to Bubble Storage` operator has historically been limited to 50 MB. Larger files and private/background transfers require a validated alternative.
