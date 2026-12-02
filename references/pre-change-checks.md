@@ -27,7 +27,7 @@ The defaults cover `mcp__bubble__…` and `mcp__codex_apps__bubble_…`. If your
   "mode": "general",
   "intent": "Rename the saved-video player in the requested studio page.",
   "before": "get_node returned the existing player element named Video A.",
-  "verify": "Read back its editor name and open the studio preview to check playback.",
+  "verify": "Check the editor name on the node returned by rename_node, then open the studio preview and play the saved clip.",
   "checks": {},
   "calls": [{
     "tool_name": "mcp__bubble__rename_node",
