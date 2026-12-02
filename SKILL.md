@@ -31,6 +31,8 @@ Read [the MCP workflow](references/bubble-mcp.md), discover connected tools and 
 
 Use the app to resolve routine choices. Ask at most three consequential questions when needed: where the feature belongs, what media/model is wanted and who can access results. Reuse suitable components and their real IDs; never copy the author's app IDs or assume action prefixes. Preserve a savepoint or scoped before-state and a concise installation record.
 
+**Before every Bubble MCP write**, apply the [structured pre-change checks](references/pre-change-checks.md). Verify the exact app and branch, inspected before-state and intended outcome. Prepare the actual tool arguments, including every operation in a batch, and record how you will verify the result. Use existing authorization. In a local hook-enabled session, verify the harmless read-only probe once, then let the hook check each call. In other clients, apply the documented fallback and identify its enforcement limits.
+
 ## Implement one complete path
 
 For live generation, follow [the lifecycle and storage guide](references/workflow.md). Reuse or create a job with direct ownership, saved input/model, provider request ID, status and media relationship. A job tracks one request and its lifecycle; linked media records track the retained result or results. Reuse the app's existing creation/project records and relationships where suitable, and link rather than duplicate them. One job may produce multiple media files. Keep transient UI state out of permanent records. Keep fal keys in private server-side plugin settings. Derive refresh/cancel targets from authorized saved jobs; enforce access plus model/parameter limits on the server. Disabled page controls are not a security boundary.

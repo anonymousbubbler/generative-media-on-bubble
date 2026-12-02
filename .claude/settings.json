@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(?:mcp__bubble__|mcp__codex_apps__bubble_).+$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -n \"$CLAUDE_PROJECT_DIR\" || { echo 'Bubble preflight: missing Claude project directory.' >&2; exit 2; }; python3 -B \"$CLAUDE_PROJECT_DIR/scripts/bubble_preflight.py\" hook --project \"$CLAUDE_PROJECT_DIR\" || exit 2",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

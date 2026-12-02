@@ -18,6 +18,7 @@ Download the repository from **Code → Download ZIP** or clone it. Give your as
 
 | You want to… | Start here |
 | --- | --- |
+| Check every Bubble MCP edit before it runs in Claude Code or local Codex | [Activate the pre-change hook and test it with a read-only probe](references/pre-change-checks.md) |
 | Create a fal key, put it in the correct environment, understand who pays | [fal and credentials](docs/fal-setup.md) |
 | Connect Bubble MCP, inspect an app, and build one feature end to end | [Bubble integration](docs/bubble-integration.md) |
 | Offer a few models with a sensible default, or browse a full catalog | [Model choices and defaults](docs/model-selection.md) |

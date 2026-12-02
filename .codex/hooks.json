@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(?:mcp__bubble__|mcp__codex_apps__bubble_).+$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "root=$(git rev-parse --show-toplevel) && python3 -B \"$root/scripts/bubble_preflight.py\" hook --project \"$root\" || exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}

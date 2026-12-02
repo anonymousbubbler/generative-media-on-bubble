@@ -10,7 +10,7 @@ Read the server instructions and relevant `read_guide` topics before edits. Tool
 2. Read `get_app_outline` and selected `get_node` results. Inspect the relevant `list_types`, plugin detail and plan context. This is structural discovery; do not read unrelated records.
 3. Use `get_element_type_fields`, `list_action_types`, `list_event_types` and `get_expression_vocabulary` for exact native field/action/expression formats. Validate typed expressions before writing fragile conditions.
 4. Check BYOK plugin availability and installation entitlement with the plugin discovery/install tools. A plugin-editor URL is not an installation URL. Verify its actions after installation.
-5. Preserve a savepoint or scoped before-state. Use supported batch changes for related edits when appropriate; otherwise use the specific creation/update tools. Read back the results and reconcile uncertain writes before retrying.
+5. Preserve a savepoint or scoped before-state. Apply the [pre-change checks](pre-change-checks.md) before every write, including savepoint creation, direct tools and batches. Use supported batch changes for related edits when appropriate. Read back the results and reconcile uncertain writes before retrying.
 6. Use fresh issue checks and `get_preview_link`. Open the preview and exercise the feature. Adding test-case descriptions does not run tests.
 
 Treat data access grants, live deployment, plugin purchase and credentials as separate operations requiring the user's actual authorization. Do not weaken privacy merely to allow an agent's record tools to work.
